@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import {
@@ -30,42 +30,14 @@ const services = [
   { title: 'App Development', icon: Smartphone },
 ]
 
-const driveFileIds = [
-  '1DlOkTpF0ZIGFQ6VoggRRnzj6SRH2wCem',
-  '1FU6c8A21yabCjSXvIclejosOMM1g12I1',
-  '1i0gd3Vd4fDgwFw3yIxHbJYW7JD5cNYfD',
-  '15uL-rJYZvELa7TpWvKt43grO-H2W8sYt',
-  '177pltAJPCuiIu1sz6GzbBVLEok1Pk2rx',
-  '1vOAiGxSxh8_S8ztXAbj4jnsSsd2pRV59',
-  '1j_Ru0EHB3cBCd0KaCvYfLuFPair6gpCc',
-  '193ecygj5OsTqV22YGzSRHbu6bJhNnuc6',
-  '1TwN30YLGZpZzR69ZASeufnRltZxQsaMD',
-  '1aU61A-k-G_eEBSjW8SGam448QL2opKg7',
-  '1TQqG20epzDVL6vUTeFd5NItZ6cn11_QU',
-  '1tva3eTcLhEvAtGOwTbmLWZSEsobfk8bX',
-  '1iI8bEdWbtujNlSNg9k-HbauRXqbuOxNG',
-  '1oEATeZaRVOvImX47tkqNJFvbtfsdkEkK',
-  '1YjFCn5GntJkRGU8q4k3JyCUBmA7jA70j',
-  '10bpepoGMtIq55EeyrKMpPCfzM7Y_ulJT',
-  '1p1MkHXl1oIHHLrG16-fAK0MHoWhg7H8x',
-  '1LCccQ7hR94wxgAXXFkfcJ6miao3ZlcAW',
-  '1E-x-L8CHbY7-GkGKrXlgCd9dC9Cnjq-F',
-  '1RMJXig75VxhG32MvjjKn9NQ80APzfRe8',
-  '1Nl2sy247WOi_jkQurIZyD2khfjCwX0TP',
-  '1PnbG21iE9pogMXGfv4i_nYAgV3MZGSkh',
-  '1ZbknRahh4bkrUrLLZ3Ve6OZD0rkCeRB1',
-  '1LFMbvZri_Sw43ZK71hJAVJNVi3GCrurC',
-  '1EvT6mCndBDzSGlkHmoclE1CZaPjZTXYU',
-  '11yvxxqoYHljBt1T1eQ57n_dE2NWbx_t0',
+const projects = [
+  {
+    postUrl: 'https://x.com/EleviaAi/status/2138038614240215262',
+    number: '01',
+    title: 'A SCENE STRAIGHT OUT OF A MOVIE',
+    type: 'AI Cinematic Video',
+  },
 ]
-
-const projects = driveFileIds.map((fileId, index) => {
-  const number = String(index + 1).padStart(2, '0')
-  return { fileId, number, title: `VIDEO PROJECT ${number}`, type: 'Selected work' }
-})
-
-const driveThumbnail = (fileId) => `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`
-const drivePreview = (fileId) => `https://drive.google.com/file/d/${fileId}/preview`
 
 const reveal = {
   hidden: { opacity: 0, y: 24 },
@@ -76,6 +48,60 @@ const emailServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const emailTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const emailPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const emailConfigured = Boolean(emailServiceId && emailTemplateId && emailPublicKey)
+
+function XPostEmbed({ postUrl }) {
+  const embedRef = useRef(null)
+  const [embedFailed, setEmbedFailed] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    let script = document.querySelector('script[src="https://platform.x.com/widgets.js"]')
+    const renderPost = () => {
+      if (!cancelled && embedRef.current && window.twttr?.widgets) {
+        window.twttr.widgets.load(embedRef.current)
+      }
+    }
+    const handleError = () => {
+      if (!cancelled) setEmbedFailed(true)
+    }
+
+    if (window.twttr?.widgets) {
+      renderPost()
+    } else if (script) {
+      script.addEventListener('load', renderPost, { once: true })
+      script.addEventListener('error', handleError, { once: true })
+    } else {
+      script = document.createElement('script')
+      script.src = 'https://platform.x.com/widgets.js'
+      script.async = true
+      script.charset = 'utf-8'
+      script.onload = renderPost
+      script.onerror = handleError
+      document.body.appendChild(script)
+    }
+
+    return () => {
+      cancelled = true
+      script?.removeEventListener('load', renderPost)
+      script?.removeEventListener('error', handleError)
+    }
+  }, [postUrl])
+
+  return (
+    <>
+      <div className="x-post-embed" ref={embedRef}>
+        <blockquote className="twitter-tweet" data-theme="dark">
+          <p lang="en" dir="ltr">AI cinematic video by Elevia AI &amp; Tech.</p>
+          <a href={postUrl}>View this video post on X</a>
+        </blockquote>
+      </div>
+      <div className="x-post-actions">
+        {embedFailed && <p>The embedded post could not load here. You can still watch it on X.</p>}
+        <a href={postUrl} target="_blank" rel="noreferrer">Watch on X <ExternalLink size={15} /></a>
+      </div>
+    </>
+  )
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -247,7 +273,7 @@ function App() {
             <div className="project-grid">
               {projects.map((project) => (
                 <motion.button
-                  key={project.fileId}
+                  key={project.postUrl}
                   className="project-card"
                   onClick={() => setActiveProject(project)}
                   initial="hidden"
@@ -255,15 +281,12 @@ function App() {
                   viewport={{ once: true, amount: 0.15 }}
                   variants={reveal}
                 >
-                  <div className="project-art">
-                    <img
-                      className="project-thumbnail"
-                      src={driveThumbnail(project.fileId)}
-                      alt={`${project.title} video thumbnail`}
-                      loading="lazy"
-                      onError={(event) => { event.currentTarget.style.opacity = '0' }}
-                    />
-                    <div className="project-art-overlay" />
+                  <div className="project-art x-project-art">
+                    <div className="x-project-copy">
+                      <span>AI CINEMATIC VIDEO · {project.number}</span>
+                      <strong>A SCENE STRAIGHT<br />OUT OF A MOVIE.</strong>
+                      <small>Rain-soaked platforms · Cinematic lighting · Atmospheric fog</small>
+                    </div>
                     <span className="project-play"><Play size={16} fill="currentColor" /></span>
                   </div>
                   <div className="project-meta">
@@ -395,14 +418,7 @@ function App() {
         <div className="project-modal" role="dialog" aria-modal="true" onClick={() => setActiveProject(null)}>
           <motion.div className="modal-card" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} onClick={(event) => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project"><X /></button>
-            <div className="modal-video">
-              <iframe
-                src={drivePreview(activeProject.fileId)}
-                title={activeProject.title}
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <XPostEmbed postUrl={activeProject.postUrl} />
             <small>{activeProject.type}</small>
             <h3>{activeProject.title}</h3>
             <p>Selected video work by Prosper Emonis.</p>
