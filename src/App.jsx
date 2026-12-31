@@ -363,17 +363,19 @@ function App() {
           <motion.div className="modal-card" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} onClick={(event) => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project"><X /></button>
             <div className="modal-video">
-              <video
-                src={activeProject.videoUrl}
-                poster={activeProject.thumbnailUrl}
-                controls
-                controlsList="nodownload"
-                disablePictureInPicture
-                playsInline
-                preload="metadata"
-              >
-                Your browser does not support video playback.
-              </video>
+              <div className="video-frame">
+                <video
+                  src={activeProject.videoUrl}
+                  poster={activeProject.thumbnailUrl}
+                  controls
+                  controlsList="nodownload"
+                  disablePictureInPicture
+                  playsInline
+                  preload="metadata"
+                >
+                  Your browser does not support video playback.
+                </video>
+              </div>
             </div>
             <small>{activeProject.type}</small>
             <h3>{activeProject.title}</h3>
