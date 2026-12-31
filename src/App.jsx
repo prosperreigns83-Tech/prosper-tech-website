@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import {
@@ -32,7 +32,8 @@ const services = [
 
 const projects = [
   {
-    postUrl: 'https://x.com/EleviaAi/status/2138038614240215262',
+    videoUrl: `${import.meta.env.BASE_URL}videos/ai-cinematic.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/ai-cinematic.jpg`,
     number: '01',
     title: 'A SCENE STRAIGHT OUT OF A MOVIE',
     type: 'AI Cinematic Video',
@@ -48,60 +49,6 @@ const emailServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const emailTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const emailPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const emailConfigured = Boolean(emailServiceId && emailTemplateId && emailPublicKey)
-
-function XPostEmbed({ postUrl }) {
-  const embedRef = useRef(null)
-  const [embedFailed, setEmbedFailed] = useState(false)
-
-  useEffect(() => {
-    let cancelled = false
-    let script = document.querySelector('script[src="https://platform.x.com/widgets.js"]')
-    const renderPost = () => {
-      if (!cancelled && embedRef.current && window.twttr?.widgets) {
-        window.twttr.widgets.load(embedRef.current)
-      }
-    }
-    const handleError = () => {
-      if (!cancelled) setEmbedFailed(true)
-    }
-
-    if (window.twttr?.widgets) {
-      renderPost()
-    } else if (script) {
-      script.addEventListener('load', renderPost, { once: true })
-      script.addEventListener('error', handleError, { once: true })
-    } else {
-      script = document.createElement('script')
-      script.src = 'https://platform.x.com/widgets.js'
-      script.async = true
-      script.charset = 'utf-8'
-      script.onload = renderPost
-      script.onerror = handleError
-      document.body.appendChild(script)
-    }
-
-    return () => {
-      cancelled = true
-      script?.removeEventListener('load', renderPost)
-      script?.removeEventListener('error', handleError)
-    }
-  }, [postUrl])
-
-  return (
-    <>
-      <div className="x-post-embed" ref={embedRef}>
-        <blockquote className="twitter-tweet" data-theme="dark">
-          <p lang="en" dir="ltr">AI cinematic video by Elevia AI &amp; Tech.</p>
-          <a href={postUrl}>View this video post on X</a>
-        </blockquote>
-      </div>
-      <div className="x-post-actions">
-        {embedFailed && <p>The embedded post could not load here. You can still watch it on X.</p>}
-        <a href={postUrl} target="_blank" rel="noreferrer">Watch on X <ExternalLink size={15} /></a>
-      </div>
-    </>
-  )
-}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -273,7 +220,7 @@ function App() {
             <div className="project-grid">
               {projects.map((project) => (
                 <motion.button
-                  key={project.postUrl}
+                  key={project.videoUrl}
                   className="project-card"
                   onClick={() => setActiveProject(project)}
                   initial="hidden"
@@ -282,11 +229,8 @@ function App() {
                   variants={reveal}
                 >
                   <div className="project-art x-project-art">
-                    <div className="x-project-copy">
-                      <span>AI CINEMATIC VIDEO · {project.number}</span>
-                      <strong>A SCENE STRAIGHT<br />OUT OF A MOVIE.</strong>
-                      <small>Rain-soaked platforms · Cinematic lighting · Atmospheric fog</small>
-                    </div>
+                    <img className="project-thumbnail" src={project.thumbnailUrl} alt="" loading="lazy" />
+                    <div className="project-art-overlay" />
                     <span className="project-play"><Play size={16} fill="currentColor" /></span>
                   </div>
                   <div className="project-meta">
@@ -418,7 +362,19 @@ function App() {
         <div className="project-modal" role="dialog" aria-modal="true" onClick={() => setActiveProject(null)}>
           <motion.div className="modal-card" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} onClick={(event) => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project"><X /></button>
-            <XPostEmbed postUrl={activeProject.postUrl} />
+            <div className="modal-video">
+              <video
+                src={activeProject.videoUrl}
+                poster={activeProject.thumbnailUrl}
+                controls
+                controlsList="nodownload"
+                disablePictureInPicture
+                playsInline
+                preload="metadata"
+              >
+                Your browser does not support video playback.
+              </video>
+            </div>
             <small>{activeProject.type}</small>
             <h3>{activeProject.title}</h3>
             <p>Selected video work by Prosper Emonis.</p>
