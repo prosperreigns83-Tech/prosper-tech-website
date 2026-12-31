@@ -340,7 +340,7 @@ function App() {
                       reply_to: formData.get('email'),
                       project_type: formData.get('type') || 'Not specified',
                       message: `${formData.get('message')}\n\nSender email: ${formData.get('email')}`,
-                      to_email: 'prosperfilmarker@gmail.com',
+                      to_email: 'prosperemonis90@gmail.com',
                     },
                     { publicKey: emailPublicKey },
                   )
