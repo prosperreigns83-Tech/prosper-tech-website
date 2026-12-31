@@ -32,9 +32,49 @@ const services = [
 
 const projects = [
   {
+    videoUrl: `${import.meta.env.BASE_URL}videos/winter-miniature.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/winter-miniature.jpg`,
+    number: '01',
+    title: 'MINIATURE WINTER WORLD',
+    type: 'AI Video',
+    orientation: 'portrait',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/cinematic-ai.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/cinematic-ai.jpg`,
+    number: '02',
+    title: 'CINEMATIC AI FILM',
+    type: 'AI Video',
+    orientation: 'landscape',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/lost-in-the-city.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/lost-in-the-city.jpg`,
+    number: '03',
+    title: 'LOST IN THE CITY',
+    type: 'AI Video',
+    orientation: 'landscape',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/action-sequence.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/action-sequence.jpg`,
+    number: '04',
+    title: 'CINEMATIC ACTION SEQUENCE',
+    type: 'AI Video',
+    orientation: 'landscape',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/perfect-gentleman.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/perfect-gentleman.jpg`,
+    number: '05',
+    title: 'THE PERFECT GENTLEMAN',
+    type: 'AI Video',
+    orientation: 'portrait',
+  },
+  {
     videoUrl: `${import.meta.env.BASE_URL}videos/kaiju-showdown.mp4`,
     thumbnailUrl: `${import.meta.env.BASE_URL}videos/kaiju-showdown.jpg`,
-    number: '01',
+    number: '06',
     title: 'GIANT ROBOT VS. KAIJU',
     type: 'AI Video',
     orientation: 'landscape',
@@ -42,7 +82,7 @@ const projects = [
   {
     videoUrl: `${import.meta.env.BASE_URL}videos/cinematic-ai-action.mp4`,
     thumbnailUrl: `${import.meta.env.BASE_URL}videos/cinematic-ai-action.jpg`,
-    number: '02',
+    number: '07',
     title: 'CINEMATIC AI ACTION',
     type: 'AI Video',
     orientation: 'landscape',
@@ -50,7 +90,7 @@ const projects = [
   {
     videoUrl: `${import.meta.env.BASE_URL}videos/surveillance-thriller.mp4`,
     thumbnailUrl: `${import.meta.env.BASE_URL}videos/surveillance-thriller.jpg`,
-    number: '03',
+    number: '08',
     title: 'THE SURVEILLANCE SOCIETY',
     type: 'AI Video',
     orientation: 'landscape',
