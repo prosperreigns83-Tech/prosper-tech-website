@@ -97,13 +97,20 @@
 .project-card { display:block; width:100%; border:0; padding:0; background:none; color:white; text-align:left; overflow:hidden; }
 .project-art { aspect-ratio:16/9; position:relative; overflow:hidden; background:radial-gradient(circle at 70% 40%,rgba(75,143,255,.3),transparent 28%),linear-gradient(135deg,#101c31,#08101d); border:1px solid rgba(255,255,255,.06); }
 .project-card:only-child { grid-column:1/-1; width:min(820px,100%); margin-inline:auto; }
-.x-project-art { background:#05080d; }
-.project-thumbnail { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%; transition:transform .5s ease; }
-.project-art-overlay { position:absolute; inset:0; background:linear-gradient(180deg,rgba(4,10,19,.02) 45%,rgba(4,10,19,.55)); }
-.project-play { position:absolute; z-index:1; right:14px; bottom:14px; width:42px; height:42px; border-radius:50%; background:rgba(7,17,31,.78); border:1px solid rgba(255,255,255,.22); display:grid; place-items:center; transition:.25s; }
-.project-card:hover .project-play { background:var(--blue); border-color:var(--blue); transform:scale(1.08); }
-.project-card:hover .project-art { border-color:rgba(99,160,255,.45); }
-.project-card:hover .project-thumbnail { transform:scale(1.04); }
+.x-project-art { min-height:340px; aspect-ratio:16/8; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:28px; padding:24px 34px; overflow:visible; border:0; background:radial-gradient(ellipse at 75% 35%,rgba(34,211,238,.14),transparent 25%),radial-gradient(ellipse at 72% 70%,rgba(37,99,235,.28),transparent 42%),linear-gradient(120deg,#091321,#0c1d35 62%,#07111f); }
+.thumbnail-copy { align-self:center; display:flex; flex-direction:column; align-items:flex-start; gap:13px; }
+.thumbnail-copy > span:first-child { display:flex; align-items:center; gap:9px; color:#8fc4ff; font-size:10px; font-weight:900; letter-spacing:1.8px; }
+.thumbnail-copy > span:first-child i { width:20px; height:1px; background:#22d3ee; }
+.thumbnail-copy > strong { color:#f7f9fc; font-size:clamp(28px,4vw,48px); line-height:.99; letter-spacing:-1.8px; }
+.thumbnail-copy > small { max-width:440px; color:#aeb9c8; font-size:12px; line-height:1.5; }
+.thumbnail-watch { display:flex; align-items:center; gap:8px; margin-top:7px; color:#fff; font-size:10px; font-weight:900; letter-spacing:1.4px; }
+.thumbnail-watch svg { color:#61a3ff; }
+.thumbnail-frame { position:relative; isolation:isolate; justify-self:end; height:clamp(220px,37vw,340px); aspect-ratio:484/848; padding:3px; border-radius:12px; background:linear-gradient(135deg,#2563eb,#22d3ee,#0b72f9,#2563eb); background-size:300% 300%; animation:video-frame-shift 7s ease infinite; box-shadow:0 0 24px rgba(37,99,235,.22); }
+.thumbnail-frame:before { content:""; position:absolute; z-index:-1; inset:-5px; border-radius:inherit; background:inherit; filter:blur(14px); opacity:.5; }
+.project-thumbnail { display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:9px; transition:transform .5s ease; }
+.thumbnail-play { position:absolute; inset:50% auto auto 50%; display:grid; place-items:center; width:46px; height:46px; transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.55); border-radius:50%; background:rgba(7,17,31,.76); color:#fff; transition:.25s; }
+.project-card:hover .thumbnail-play { background:var(--blue); border-color:#9bcbff; }
+.project-card:hover .project-thumbnail { transform:scale(1.025); }
 .project-meta { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:13px; }
 .project-meta small { color:#7e94b1; text-transform:uppercase; letter-spacing:1.2px; font-size:9px; }
 .project-meta h3 { margin:5px 0 0; font-size:15px; }
@@ -214,7 +221,10 @@ footer { height:100px; background:#060d18; border-top:1px solid rgba(255,255,255
   .service-card { min-height:240px; }
   .project-grid { grid-template-columns:1fr; gap:20px; }
   .project-card { height:auto; }
-  .x-project-art { min-height:250px; aspect-ratio:4/3; }
+  .x-project-art { min-height:440px; aspect-ratio:auto; grid-template-columns:1fr; grid-template-rows:1fr 260px; gap:12px; padding:24px 20px; }
+  .thumbnail-copy { gap:10px; }
+  .thumbnail-copy > strong { font-size:clamp(30px,8vw,42px); }
+  .thumbnail-frame { justify-self:end; height:250px; }
   .process-grid { grid-template-columns:1fr 1fr; gap:30px 15px; }
   .process-grid article { padding-right:10px; }
   .contact-grid { grid-template-columns:1fr; gap:45px; }

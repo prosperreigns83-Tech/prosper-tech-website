@@ -229,9 +229,16 @@ function App() {
                   variants={reveal}
                 >
                   <div className="project-art x-project-art">
-                    <img className="project-thumbnail" src={project.thumbnailUrl} alt="" loading="lazy" />
-                    <div className="project-art-overlay" />
-                    <span className="project-play"><Play size={16} fill="currentColor" /></span>
+                    <div className="thumbnail-copy">
+                      <span>PROSPER TECH <i /> AI FILM</span>
+                      <strong>A SCENE STRAIGHT<br />OUT OF A MOVIE.</strong>
+                      <small>Rain-soaked platforms. Cinematic lighting. Atmospheric fog.</small>
+                      <span className="thumbnail-watch"><Play size={14} fill="currentColor" /> WATCH THE FILM</span>
+                    </div>
+                    <div className="thumbnail-frame">
+                      <img className="project-thumbnail" src={project.thumbnailUrl} alt="" loading="lazy" />
+                      <span className="thumbnail-play"><Play size={17} fill="currentColor" /></span>
+                    </div>
                   </div>
                   <div className="project-meta">
                     <div><small>{project.number} / {project.type}</small><h3>{project.title}</h3></div>
