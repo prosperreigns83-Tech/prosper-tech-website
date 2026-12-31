@@ -32,11 +32,44 @@ const services = [
 
 const projects = [
   {
-    videoUrl: `${import.meta.env.BASE_URL}videos/ai-cinematic.mp4`,
-    thumbnailUrl: `${import.meta.env.BASE_URL}videos/ai-cinematic.jpg`,
+    videoUrl: `${import.meta.env.BASE_URL}videos/winter-miniature.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/winter-miniature.jpg`,
     number: '01',
-    title: 'A SCENE STRAIGHT OUT OF A MOVIE',
-    type: 'AI Cinematic Video',
+    title: 'MINIATURE WINTER WORLD',
+    type: 'AI Video',
+    orientation: 'portrait',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/cinematic-ai.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/cinematic-ai.jpg`,
+    number: '02',
+    title: 'CINEMATIC AI FILM',
+    type: 'AI Video',
+    orientation: 'landscape',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/lost-in-the-city.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/lost-in-the-city.jpg`,
+    number: '03',
+    title: 'LOST IN THE CITY',
+    type: 'AI Video',
+    orientation: 'landscape',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/action-sequence.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/action-sequence.jpg`,
+    number: '04',
+    title: 'CINEMATIC ACTION SEQUENCE',
+    type: 'AI Video',
+    orientation: 'landscape',
+  },
+  {
+    videoUrl: `${import.meta.env.BASE_URL}videos/perfect-gentleman.mp4`,
+    thumbnailUrl: `${import.meta.env.BASE_URL}videos/perfect-gentleman.jpg`,
+    number: '05',
+    title: 'THE PERFECT GENTLEMAN',
+    type: 'AI Video',
+    orientation: 'portrait',
   },
 ]
 
@@ -228,17 +261,13 @@ function App() {
                   viewport={{ once: true, amount: 0.15 }}
                   variants={reveal}
                 >
-                  <div className="project-art x-project-art">
-                    <div className="thumbnail-copy">
-                      <span>PROSPER TECH <i /> AI FILM</span>
-                      <strong>A SCENE STRAIGHT<br />OUT OF A MOVIE.</strong>
-                      <small>Rain-soaked platforms. Cinematic lighting. Atmospheric fog.</small>
-                      <span className="thumbnail-watch"><Play size={14} fill="currentColor" /> WATCH THE FILM</span>
-                    </div>
+                  <div className={`project-art ${project.orientation === 'portrait' ? 'project-art-portrait' : ''}`}>
+                    <img className="project-backdrop" src={project.thumbnailUrl} alt="" loading="lazy" />
                     <div className="thumbnail-frame">
                       <img className="project-thumbnail" src={project.thumbnailUrl} alt="" loading="lazy" />
                       <span className="thumbnail-play"><Play size={17} fill="currentColor" /></span>
                     </div>
+                    <span className="thumbnail-badge">{project.number} / AI VIDEO</span>
                   </div>
                   <div className="project-meta">
                     <div><small>{project.number} / {project.type}</small><h3>{project.title}</h3></div>
@@ -386,7 +415,7 @@ function App() {
             </div>
             <small>{activeProject.type}</small>
             <h3>{activeProject.title}</h3>
-            <p>Selected video work by Prosper Emonis.</p>
+            <p>Watch the full featured video.</p>
             <button className="btn btn-primary" onClick={() => { setActiveProject(null); scrollTo('#contact') }}>Start a similar project <ArrowRight size={17} /></button>
           </motion.div>
         </div>
