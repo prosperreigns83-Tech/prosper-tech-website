@@ -73,6 +73,14 @@ const projects = [
   },
 ]
 
+const socialLinks = [
+  { label: 'LinkedIn', handle: 'Prosper Emonis', href: 'https://www.linkedin.com/in/prosper-emonis-8b796a444/' },
+  { label: 'Facebook', handle: '@prosper.etech', href: 'https://www.facebook.com/prosper.etech' },
+  { label: 'X / Twitter', handle: '@ProsperEmonis', href: 'https://x.com/ProsperEmonis' },
+  { label: 'Instagram', handle: '@prosper_etech', href: 'https://www.instagram.com/prosper_etech/' },
+  { label: 'TikTok', handle: '@prosper.digital6', href: 'https://www.tiktok.com/@prosper.digital6' },
+]
+
 const reveal = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
@@ -311,6 +319,17 @@ function App() {
               <h2>HAVE AN IDEA?<br /><em>LET'S CREATE IT.</em></h2>
               <p>Tell me what you are building. I’ll help turn it into an experience people remember.</p>
               <a className="contact-email" href="mailto:prosperfilmarker@gmail.com"><Mail size={18} /> prosperfilmarker@gmail.com</a>
+              <div className="social-links">
+                <span className="social-links-title">Find me on</span>
+                <nav className="social-link-grid" aria-label="Social media profiles">
+                  {socialLinks.map(({ label, handle, href }) => (
+                    <a key={label} className="social-link" href={href} target="_blank" rel="noopener noreferrer">
+                      <span className="social-link-copy"><small>{label}</small><strong>{handle}</strong></span>
+                      <ExternalLink size={16} aria-hidden="true" />
+                    </a>
+                  ))}
+                </nav>
+              </div>
             </motion.div>
             <motion.form
               className="contact-form"
@@ -389,6 +408,11 @@ function App() {
       <footer>
         <div className="container footer-inner">
           <button className="brand" onClick={() => scrollTo('#home')}><span className="brand-mark">P</span><span>PROSPER <b>TECH</b></span></button>
+          <nav className="footer-socials" aria-label="Social media links">
+            {socialLinks.map(({ label, href }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+            ))}
+          </nav>
           <p>© {currentYear} Prosper Tech. All rights reserved.</p>
           <button className="back-top" onClick={() => scrollTo('#home')}>Back to top <ArrowRight size={16} /></button>
         </div>
