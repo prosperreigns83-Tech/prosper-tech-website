@@ -105,6 +105,37 @@ const socialLinks = [
   { label: 'TikTok', handle: '@prosper.digital6', href: 'https://www.tiktok.com/@prosper.digital6' },
 ]
 
+const faqs = [
+  {
+    question: 'What services can I work with you on?',
+    answer: 'I create AI videos, UGC videos, 3D animations, and edited video content, and I build websites and apps. If your idea spans a few of these, tell me about it and we can shape the right approach.',
+  },
+  {
+    question: 'How do we get started?',
+    answer: 'Send a short enquiry with your goal, the kind of content or product you need, and any references you have. I’ll follow up to understand the brief and discuss the next step.',
+  },
+  {
+    question: 'How much does a project cost?',
+    answer: 'Pricing depends on the scope, deliverables, and production requirements. Share what you have in mind and I’ll discuss a quote before any work begins.',
+  },
+  {
+    question: 'How long will my project take?',
+    answer: 'Timing depends on the project and its requirements. Once we’ve discussed your brief, I can give you an estimated schedule before we start.',
+  },
+  {
+    question: 'Can you help if I only have an idea?',
+    answer: 'Yes. You don’t need a finished script or detailed plan. Share the goal, audience, and any early thoughts, and we can develop a direction together.',
+  },
+  {
+    question: 'Can I request changes?',
+    answer: 'We’ll agree on the review and revision process as part of the project scope, so expectations are clear before production begins.',
+  },
+  {
+    question: 'Who owns the final work, and how can I use it?',
+    answer: 'Usage rights and deliverables depend on the project and are agreed before work begins. We’ll clarify how the final work can be used as part of the brief.',
+  },
+]
+
 const reveal = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
@@ -147,6 +178,7 @@ function App() {
               ['About', '#about'],
               ['Services', '#services'],
               ['Portfolio', '#work'],
+              ['FAQ', '#faq'],
               ['Contact', '#contact'],
             ].map(([item, target]) => (
               <button
@@ -336,10 +368,39 @@ function App() {
           </div>
         </section>
 
+        <section className="faq section" id="faq">
+          <div className="container faq-grid">
+            <motion.div className="faq-intro" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
+              <span className="section-kicker">05 / GOOD TO KNOW</span>
+              <h2>QUESTIONS?<br /><em>LET'S MAKE IT CLEAR.</em></h2>
+              <p>A few helpful details about working together. Have another question? Get in touch and tell me what you’re planning.</p>
+              <button className="btn btn-outline faq-contact" onClick={() => scrollTo('#contact')}>
+                Ask me directly <ArrowRight size={17} />
+              </button>
+            </motion.div>
+            <div className="faq-list">
+              {faqs.map(({ question, answer }, index) => (
+                <motion.details
+                  className="faq-item"
+                  key={question}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={reveal}
+                  transition={{ delay: index * 0.04 }}
+                >
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </motion.details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="contact section" id="contact">
           <div className="container contact-grid">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
-              <span className="section-kicker">05 / START A PROJECT</span>
+              <span className="section-kicker">06 / START A PROJECT</span>
               <h2>HAVE AN IDEA?<br /><em>LET'S CREATE IT.</em></h2>
               <p>Tell me what you are building. I’ll help turn it into an experience people remember.</p>
               <a className="contact-email" href="mailto:prosperfilmarker@gmail.com"><Mail size={18} /> prosperfilmarker@gmail.com</a>
